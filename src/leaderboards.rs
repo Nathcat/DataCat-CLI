@@ -3,6 +3,7 @@ use clap::{Parser, Subcommand};
 mod delete;
 mod edit;
 mod get;
+mod list;
 mod new;
 
 #[derive(Parser, Debug)]
@@ -18,6 +19,7 @@ enum Action {
     Delete(delete::Delete),
     Get(get::Get),
     Edit(edit::Edit),
+    List(list::List),
 }
 
 impl Leaderboards {
@@ -27,6 +29,7 @@ impl Leaderboards {
             Action::Delete(v) => v.delete(),
             Action::Get(v) => v.get(),
             Action::Edit(v) => v.edit(),
+            Action::List(v) => v.list(),
         }
     }
 }
