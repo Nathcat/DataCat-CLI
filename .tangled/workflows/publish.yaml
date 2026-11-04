@@ -1,0 +1,14 @@
+when:
+  - event: push
+    tag: "v*"
+
+engine: nixery
+dependencies:
+  nixpkgs:
+    - cargo
+
+steps:
+  - name: "Publish to cargo"
+    command: cargo publish
+    environment:
+      CARGO_TERM_COLOR: always
