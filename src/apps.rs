@@ -1,8 +1,9 @@
 use clap::{Parser, Subcommand};
 
-use crate::apps::{delete::Delete, list::List, new::New, select::Select};
+use crate::apps::{delete::Delete, get::Get, list::List, new::New, select::Select};
 
 mod delete;
+mod get;
 mod list;
 mod new;
 mod select;
@@ -28,6 +29,7 @@ enum Action {
     New(New),
     Delete(Delete),
     Select(Select),
+    Get(Get),
 }
 
 impl Apps {
@@ -37,6 +39,7 @@ impl Apps {
             Action::New(v) => v.new(),
             Action::Delete(v) => v.delete(),
             Action::Select(v) => v.select(),
+            Action::Get(v) => v.get(),
         }
     }
 }
